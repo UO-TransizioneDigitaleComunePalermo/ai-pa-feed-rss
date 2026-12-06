@@ -9,8 +9,10 @@ SITEMAP_CANDIDATES = [
     f"{BASE_URL}/sitemap-pages.xml",
     f"{BASE_URL}/sitemap.xml"
 ]
-OUTPUT_FILE = "feed.xml"
+OUTPUT_RSS = "feed.xml"
+OUTPUT_MD = "aggiornamenti.md"
 MAX_ITEMS = 30
+
 
 def fetch_url(url: str) -> bytes:
     req = urllib.request.Request(
@@ -21,6 +23,7 @@ def fetch_url(url: str) -> bytes:
     )
     with urllib.request.urlopen(req, timeout=20) as response:
         return response.read()
+
 
 def get_sitemap_urls() -> list[tuple[str, str]]:
     xml_data = None
@@ -55,6 +58,7 @@ def get_sitemap_urls() -> list[tuple[str, str]]:
     pages.sort(key=lambda x: x[1], reverse=True)
     return pages[:MAX_ITEMS]
 
+
 def extract_page_metadata(url: str) -> tuple[str, str]:
     fallback_title = url.rstrip("/").split("/")[-1].replace("-", " ").capitalize() or BASE_URL
     try:
@@ -74,7 +78,8 @@ def extract_page_metadata(url: str) -> tuple[str, str]:
     except Exception:
         return fallback_title, ""
 
-def build_rss() -> None:
+
+def build_outputs() -> None:
     fg = FeedGenerator()
     fg.id(BASE_URL)
     fg.title("AI nella PA - Aggiornamenti")
@@ -83,26 +88,60 @@ def build_rss() -> None:
     fg.language("it")
 
     pages = get_sitemap_urls()
+    entries = []
 
     for loc, lastmod in pages:
         title, description = extract_page_metadata(loc)
+        try:
+            dt = datetime.fromisoformat(lastmod.replace("Z", "+00:00"))
+        except ValueError:
+            dt = datetime.now(timezone.utc)
+
+        # Aggiungi voce al feed RSS
         fe = fg.add_entry()
         fe.id(loc)
         fe.title(title)
         fe.link(href=loc)
         if description:
             fe.summary(description)
-
-        try:
-            dt = datetime.fromisoformat(lastmod.replace("Z", "+00:00"))
-        except ValueError:
-            dt = datetime.now(timezone.utc)
-
         fe.pubDate(dt)
         fe.updated(dt)
 
-    fg.rss_file(OUTPUT_FILE, pretty=True)
-    print(f"Generato {OUTPUT_FILE} con {len(pages)} voci.")
+        entries.append({
+            "title": title,
+            "url": loc,
+            "description": description,
+            "date": dt
+        })
+
+    # 1. Salva feed.xml
+    fg.rss_file(OUTPUT_RSS, pretty=True)
+
+    # 2. Salva aggiornamenti.md per GitBook
+    now_str = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
+    md_lines = [
+        "# Ultimi aggiornamenti",
+        "",
+        "{% hint style=\"info\" %}",
+        f"Elenco generato automaticamente dalla sitemap. Ultimo controllo: **{now_str}**.",
+        "{% endhint %}",
+        "",
+        "| Data | Pagina | Descrizione |",
+        "| :--- | :--- | :--- |"
+    ]
+
+    for item in entries:
+        date_formatted = item["date"].strftime("%d/%m/%Y")
+        safe_title = item["title"].replace("|", "-")
+        safe_desc = item["description"].replace("|", "-").replace("\n", " ") if item["description"] else "—"
+        md_lines.append(f"| {date_formatted} | [{safe_title}]({item['url']}) | {safe_desc} |")
+
+    md_lines.append("")
+    with open(OUTPUT_MD, "w", encoding="utf-8") as f:
+        f.write("\n".join(md_lines))
+
+    print(f"Generati {OUTPUT_RSS} e {OUTPUT_MD} con {len(entries)} voci.")
+
 
 if __name__ == "__main__":
-    build_rss()
+    build_outputs()
