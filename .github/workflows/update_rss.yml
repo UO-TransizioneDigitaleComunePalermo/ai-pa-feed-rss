@@ -1,8 +1,7 @@
-name: Aggiorna Feed RSS
+name: Aggiorna Feed RSS e Changelog
 
 on:
   schedule:
-    # Esegue ogni giorno alle 08:00 UTC (09:00 ora solare / 10:00 ora legale in Italia)
     - cron: '0 8 * * *'
   workflow_dispatch:
 
@@ -14,10 +13,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: 'pip'
@@ -25,12 +24,12 @@ jobs:
       - name: Installa dipendenze
         run: pip install -r requirements.txt
 
-      - name: Genera feed.xml
+      - name: Genera feed.xml e aggiornamenti.md
         run: python generate_rss.py
 
       - name: Commit e push se ci sono aggiornamenti
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add feed.xml
-          git diff --staged --quiet || (git commit -m "Aggiornamento feed RSS" && git push)
+          git add feed.xml aggiornamenti.md
+          git diff --staged --quiet || (git commit -m "Aggiornamento feed RSS e pagina Markdown" && git push)
