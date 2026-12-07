@@ -1,12 +1,12 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **07/12/2026 12:10 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **07/12/2026 12:12 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
 | :--- | :--- | :--- |
-| 07/12/2026 | [qr code - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/qr-code) | — |
+| 07/12/2026 | [info - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/info) | — |
 | 07/12/2026 | [AI→PA](https://transizionedigitale.gitbook.io/ai-pa) | Intelligenza artificiale nella Pubblica Amministrazione |
 | 06/12/2026 | [News rilevanti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti) | — |
 | 06/12/2026 | [5.12.2026 Vademecum sulla transizione alla crittografia quantum-safe - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe) | — |
