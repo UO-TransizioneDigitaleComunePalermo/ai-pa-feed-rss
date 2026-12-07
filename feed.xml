@@ -7,14 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>it</language>
-    <lastBuildDate>Sun, 06 Dec 2026 22:50:38 +0000</lastBuildDate>
-    <item>
-      <title>Link utili | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili</link>
-      <description>riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili</guid>
-      <pubDate>Fri, 13 Nov 2026 10:46:43 +0000</pubDate>
-    </item>
+    <lastBuildDate>Mon, 07 Dec 2026 12:09:50 +0000</lastBuildDate>
     <item>
       <title>Policy AI da LLGG AGID 2026 | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026</link>
@@ -159,13 +152,6 @@
       <pubDate>Sat, 05 Dec 2026 08:41:22 +0000</pubDate>
     </item>
     <item>
-      <title>AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa</link>
-      <description>Intelligenza artificiale nella Pubblica Amministrazione</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa</guid>
-      <pubDate>Sat, 05 Dec 2026 09:23:20 +0000</pubDate>
-    </item>
-    <item>
       <title>PE. Prompt utili | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-prompt-utili</link>
       <description>utili e interessanti nella quotidianità</description>
@@ -203,6 +189,19 @@
       <link>https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti</link>
       <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti</guid>
       <pubDate>Sun, 06 Dec 2026 21:52:34 +0000</pubDate>
+    </item>
+    <item>
+      <title>AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa</link>
+      <description>Intelligenza artificiale nella Pubblica Amministrazione</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa</guid>
+      <pubDate>Mon, 07 Dec 2026 08:13:30 +0000</pubDate>
+    </item>
+    <item>
+      <title>qr code | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/qr-code</link>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/qr-code</guid>
+      <pubDate>Mon, 07 Dec 2026 08:13:30 +0000</pubDate>
     </item>
   </channel>
 </rss>

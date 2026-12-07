@@ -1,18 +1,19 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **06/12/2026 22:51 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **07/12/2026 12:10 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
 | :--- | :--- | :--- |
+| 07/12/2026 | [qr code - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/qr-code) | — |
+| 07/12/2026 | [AI→PA](https://transizionedigitale.gitbook.io/ai-pa) | Intelligenza artificiale nella Pubblica Amministrazione |
 | 06/12/2026 | [News rilevanti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti) | — |
 | 06/12/2026 | [5.12.2026 Vademecum sulla transizione alla crittografia quantum-safe - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe) | — |
 | 05/12/2026 | [Sviluppo/Procurement - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/sviluppo-procurement) | — |
 | 05/12/2026 | [Elementi AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/elementi-ai) | L'AI è come una composizione di mattoncini Lego |
 | 05/12/2026 | [Prompt engineering - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering) | 17 capitoli e 2 appendici |
 | 05/12/2026 | [PE. Prompt utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-prompt-utili) | utili e interessanti nella quotidianità |
-| 05/12/2026 | [AI→PA](https://transizionedigitale.gitbook.io/ai-pa) | Intelligenza artificiale nella Pubblica Amministrazione |
 | 05/12/2026 | [Orchestratore AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai) | come usare i sistemi di intelligenza artificiale nella PA garantendo sicurezza, tracciabilità e scalabilità |
 | 05/12/2026 | [Gestione documentale per l'analisi AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/rag/gestione-documentale-per-lanalisi-ai) | come organizzare la documentazione prima di caricarla nell'AI |
 | 04/12/2026 | [Studi CERT-AGID - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid) | — |
@@ -35,4 +36,3 @@ Elenco generato automaticamente dalla sitemap. Ultimo controllo: **06/12/2026 22
 | 15/11/2026 | [Normativa - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/normativa) | sull'uso dell'AI |
 | 14/11/2026 | [Allegato G. Riferimenti normativi e fonti da consultare - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-g.-riferimenti-normativi-e-fonti-da-consultare) | — |
 | 14/11/2026 | [Policy AI da LLGG AGID 2026 - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026) | Dalle linee guida AGID su adozione IA nella PA una policy operativa per la PA locale |
-| 13/11/2026 | [Link utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili) | riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA |
