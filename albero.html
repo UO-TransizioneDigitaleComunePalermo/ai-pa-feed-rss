@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Mappa del sito - AI nella PA</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1f2937; }
+    h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; }
+    ul { list-style-type: none; padding-left: 1.4rem; border-left: 1px solid #d1d5db; }
+    ul.root { border-left: none; padding-left: 0; }
+    li { margin: 0.35rem 0; }
+    a { color: #2563eb; text-decoration: none; font-weight: 500; }
+    a:hover { text-decoration: underline; }
+    .folder { font-weight: 600; color: #374151; }
+    .date { font-size: 0.8rem; color: #6b7280; margin-left: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Albero delle pagine — AI-PA</h1>
+  <div id="status">Caricamento mappa del sito in corso...</div>
+  <div id="tree"></div>
+
+  <script>
+    const SITEMAP_URL = 'https://transizionedigitale.gitbook.io/ai-pa/sitemap-pages.xml';
+    const BASE_PREFIX = 'https://transizionedigitale.gitbook.io/ai-pa';
+
+    async function loadSitemap() {
+      try {
+        // Usa il file diretto; se aperto in locale e bloccato da CORS, passa da un proxy di lettura
+        let res = await fetch(SITEMAP_URL).catch(() => null);
+        if (!res || !res.ok) {
+          res = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(SITEMAP_URL));
+        }
+        const xmlText = await res.text();
+        const xml = new DOMParser().parseFromString(xmlText, 'text/xml');
+        const urls = Array.from(xml.querySelectorAll('url')).map(u => ({
+          loc: u.querySelector('loc')?.textContent || '',
+          lastmod: u.querySelector('lastmod')?.textContent?.slice(0, 10) || ''
+        }));
+
+        const root = { children: {} };
+        urls.forEach(({ loc, lastmod }) => {
+          const rel = loc.replace(BASE_PREFIX, '').replace(/^\/+|\/+$/g, '');
+          const parts = rel ? rel.split('/') : ['Home (ai-pa)'];
+          let node = root;
+          parts.forEach((part, idx) => {
+            if (!node.children[part]) node.children[part] = { children: {} };
+            node = node.children[part];
+            if (idx === parts.length - 1) {
+              node.url = loc;
+              node.lastmod = lastmod;
+            }
+          });
+        });
+
+        document.getElementById('status').remove();
+        document.getElementById('tree').appendChild(renderNode(root.children, true));
+      } catch (err) {
+        document.getElementById('status').textContent = 'Errore nel caricamento della sitemap: ' + err.message;
+      }
+    }
+
+    function formatLabel(slug) {
+      if (slug === 'Home (ai-pa)') return slug;
+      return decodeURIComponent(slug).replace(/-/g, ' ').replace(/^\w/, c => c.toUpperCase());
+    }
+
+    function renderNode(children, isRoot = false) {
+      const ul = document.createElement('ul');
+      if (isRoot) ul.className = 'root';
+      Object.keys(children).sort().forEach(key => {
+        const item = children[key];
+        const li = document.createElement('li');
+        if (item.url) {
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.target = '_blank';
+          a.textContent = formatLabel(key);
+          li.appendChild(a);
+          if (item.lastmod) {
+            const span = document.createElement('span');
+            span.className = 'date';
+            span.textContent = `(${item.lastmod})`;
+            li.appendChild(span);
+          }
+        } else {
+          const span = document.createElement('span');
+          span.className = 'folder';
+          span.textContent = formatLabel(key);
+          li.appendChild(span);
+        }
+        if (Object.keys(item.children).length > 0) {
+          li.appendChild(renderNode(item.children));
+        }
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+
+    loadSitemap();
+  </script>
+</body>
+</html>
