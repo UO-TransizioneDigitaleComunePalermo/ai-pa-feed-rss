@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse
 
 import requests
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup
 
 BASE_URL = "https://transizionedigitale.gitbook.io/ai-pa"
 SITEMAP_URL = f"{BASE_URL}/sitemap-pages.xml"
@@ -13,13 +13,12 @@ LLMS_URL = f"{BASE_URL}/llms.txt"
 OUTPUT_FILE = "albero.html"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AI-PA-Sitemap-Bot/1.0",
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AI-PA-Sitemap-Bot/1.1",
     "Accept-Language": "it-IT,it;q=0.9,en;q=0.8",
 }
 
 
-def get_lastmod_map() -> dict:
-    """Estrae le date <lastmod> da sitemap-pages.xml indicizzate per URL normalizzato."""
+def get_lastmod_map():
     dates = {}
     try:
         resp = requests.get(SITEMAP_URL, headers=HEADERS, timeout=30)
@@ -37,63 +36,61 @@ def get_lastmod_map() -> dict:
                     else ""
                 )
     except Exception as e:
-        print(f"Avviso: impossibile leggere sitemap-pages.xml ({e})")
+        print(f"Avviso sitemap-pages.xml: {e}")
     return dates
 
 
-def normalize_href(href: str) -> str:
-    """Converte link relativi del menu GitBook in URL assoluti puliti."""
-    full = urljoin(BASE_URL + "/", href.strip())
+def normalize_href(href):
+    href = href.strip()
+    if href.startswith("/"):
+        full = "https://transizionedigitale.gitbook.io" + href
+    elif href.startswith("http"):
+        full = href
+    else:
+        full = urljoin(BASE_URL + "/", href)
     parsed = urlparse(full)
     clean = f"{parsed.scheme}://{parsed.netloc}{parsed.path}".rstrip("/")
     return re.sub(r"\.md$", "", clean)
 
 
-def find_sidebar_toc(soup: BeautifulSoup) -> Tag | None:
-    """Individua il contenitore del menu laterale (Table of Contents) di GitBook."""
-    # GitBook v2/v3 usa data-testid="table-of-contents" oppure un <aside> con liste annidate
-    toc = soup.find(attrs={"data-testid": re.compile(r"table-of-contents|toc", re.I)})
+def find_sidebar_toc(soup):
+    toc = soup.find(attrs={"data-testid": re.compile(r"table-of-contents|toc|sidebar", re.I)})
     if toc:
         return toc
-
-    for aside in soup.find_all(["aside", "nav"]):
-        links = aside.find_all("a", href=True)
-        # Il menu principale della documentazione è quello con più link interni a /ai-pa
+    best_node = None
+    best_count = 0
+    for node in soup.find_all(["aside", "nav"]):
+        links = node.find_all("a", href=True)
         internal = [a for a in links if "/ai-pa" in normalize_href(a["href"])]
-        if len(internal) >= 5:
-            return aside
-    return None
+        if len(internal) > best_count:
+            best_count = len(internal)
+            best_node = node
+    return best_node if best_count >= 3 else None
 
 
-def render_ul_from_dom(ul_tag: Tag, dates: dict, is_root: bool = False) -> str:
-    """Ricostruisce ricorsivamente i livelli <ul> / <li> esattamente come nel DOM di GitBook."""
+def render_ul_from_dom(ul_tag, dates, is_root=False):
     items_html = []
-
     for li in ul_tag.find_all("li", recursive=False):
-        # Cerca eventuale titolo di gruppo (GitBook usa spesso div/h5/span prima di una sottolista)
         direct_link = None
-        for child in li.find_all("a", href=True):
-            # Assicura che il link appartenga a questo <li> e non a un <ul> figlio
-            if child.find_parent("li") == li:
-                direct_link = child
+        for a in li.find_all("a", href=True):
+            if a.find_parent("li") == li:
+                direct_link = a
                 break
 
         sub_uls = [u for u in li.find_all("ul") if u.find_parent("li") == li]
-
         parts = []
+
         if direct_link:
             title = " ".join(direct_link.get_text(" ", strip=True).split())
             url = normalize_href(direct_link["href"])
-            # Ignora link di servizio tipo "Powered by GitBook"
             if "gitbook.com" in url and "gitbook.io" not in url:
                 continue
             lastmod = dates.get(url, "")
-            date_badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
+            badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
             parts.append(
-                f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{html.escape(title)}</a>{date_badge}"
+                f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{html.escape(title)}</a>{badge}"
             )
         else:
-            # È un'intestazione di Gruppo senza link (es. titolo di sezione nella sidebar)
             clone = BeautifulSoup(str(li), "html.parser")
             for u in clone.find_all("ul"):
                 u.decompose()
@@ -115,51 +112,97 @@ def render_ul_from_dom(ul_tag: Tag, dates: dict, is_root: bool = False) -> str:
     return f"<ul{cls}>\n" + "\n".join(items_html) + "\n</ul>"
 
 
-def extract_tree_from_sidebar(dates: dict) -> str:
-    """Legge l'HTML reale di GitBook ed estrae il menu laterale mantenendo gruppi e gerarchia."""
-    resp = requests.get(BASE_URL, headers=HEADERS, timeout=30)
-    resp.raise_for_status()
-    soup = BeautifulSoup(resp.text, "html.parser")
+def extract_from_sidebar(dates):
+    try:
+        resp = requests.get(BASE_URL, headers=HEADERS, timeout=30)
+        resp.raise_for_status()
+        soup = BeautifulSoup(resp.text, "html.parser")
+        toc = find_sidebar_toc(soup)
+        if not toc:
+            return ""
 
-    toc = find_sidebar_toc(soup)
-    if not toc:
+        clean_top_uls = []
+        for ul in toc.find_all("ul"):
+            parent_ul = ul.find_parent("ul")
+            if parent_ul is None or parent_ul not in toc.descendants:
+                clean_top_uls.append(ul)
+
+        blocks = []
+        for ul in clean_top_uls:
+            prev = ul.find_previous_sibling(["div", "h2", "h3", "h4", "h5", "p", "header"])
+            if prev and not prev.find("a"):
+                g_text = " ".join(prev.get_text(" ", strip=True).split())
+                if g_text:
+                    blocks.append(f"<h2 class='section-title'>{html.escape(g_text)}</h2>")
+            rendered = render_ul_from_dom(ul, dates, is_root=True)
+            if rendered:
+                blocks.append(rendered)
+        return "\n".join(blocks)
+    except Exception as e:
+        print(f"Avviso sidebar HTML: {e}")
         return ""
 
-    # Trova tutte le liste <ul> di primo livello dentro la sidebar (non annidate dentro altri <ul>)
-    top_uls = [
-        ul for ul in toc.find_all("ul") if not ul.find_parent("ul", attrs=None) or toc not in ul.find_parent("ul").parents
-    ]
-    # Filtro sicuro: un top_ul non ha alcun antenato <ul> dentro `toc`
-    clean_top_uls = []
-    for ul in toc.find_all("ul"):
-        parent_ul = ul.find_parent("ul")
-        if parent_ul is None or not (parent_ul in toc.descendants):
-            clean_top_uls.append(ul)
 
-    blocks = []
-    for ul in clean_top_uls:
-        # Verifica se subito prima del <ul> c'è un titolo di gruppo nel DOM di GitBook
-        prev = ul.find_previous_sibling(["div", "h2", "h3", "h4", "h5", "p", "header"])
-        if prev and not prev.find("a"):
-            g_text = " ".join(prev.get_text(" ", strip=True).split())
-            if g_text:
-                blocks.append(f"<h2 class='section-title'>{html.escape(g_text)}</h2>")
+def extract_from_llms(dates):
+    resp = requests.get(LLMS_URL, headers=HEADERS, timeout=30)
+    resp.raise_for_status()
+    out = []
+    indent_stack = []
 
-        rendered = render_ul_from_dom(ul, dates, is_root=True)
-        if rendered:
-            blocks.append(rendered)
+    def close_lists(target=0):
+        while len(indent_stack) > target:
+            indent_stack.pop()
+            out.append("</li></ul>")
 
-    return "\n".join(blocks)
+    link_re = re.compile(r"^(\s*)[-*]\s+\[([^\]]+)\]\(([^)]+)\)")
+    heading_re = re.compile(r"^(#{2,4})\s+(.+)$")
+
+    for raw in resp.text.splitlines():
+        line = raw.rstrip()
+        if not line:
+            continue
+        hm = heading_re.match(line)
+        if hm:
+            close_lists(0)
+            out.append(f"<h2 class='section-title'>{html.escape(hm.group(2).strip())}</h2>")
+            continue
+        lm = link_re.match(line)
+        if lm:
+            spaces = len(lm.group(1).replace("\t", "  "))
+            depth = (spaces // 2) + 1
+            title = html.escape(lm.group(2).strip())
+            url = normalize_href(lm.group(3))
+            lastmod = dates.get(url, "")
+            badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
+
+            if not indent_stack:
+                indent_stack.append(depth)
+                out.append("<ul class='root'><li>")
+            elif depth > indent_stack[-1]:
+                indent_stack.append(depth)
+                out.append("<ul><li>")
+            elif depth == indent_stack[-1]:
+                out.append("</li><li>")
+            else:
+                while len(indent_stack) > 1 and indent_stack[-1] > depth:
+                    indent_stack.pop()
+                    out.append("</li></ul>")
+                out.append("</li><li>")
+            out.append(f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{title}</a>{badge}")
+
+    close_lists(0)
+    return "\n".join(out)
 
 
 def build_page():
     dates = get_lastmod_map()
-    tree_html = extract_tree_from_sidebar(dates)
+    source_label = "menu di navigazione di GitBook"
+    tree_html = extract_from_sidebar(dates)
 
     if not tree_html.strip():
-        raise RuntimeError(
-            "Impossibile individuare il menu laterale nell'HTML di GitBook."
-        )
+        print("Menu HTML non disponibile staticamente, uso llms.txt come fallback...")
+        source_label = "indice GitBook (llms.txt)"
+        tree_html = extract_from_llms(dates)
 
     now_str = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
 
@@ -173,7 +216,7 @@ def build_page():
     body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 940px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; }}
     h1 {{ border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }}
     .meta {{ font-size: 0.85rem; color: #6b7280; margin-bottom: 1.8rem; }}
-    .section-title {{ margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; border-left: 4px solid #2563eb; padding-left: 0.6rem; }}
+    .section-title {{ margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; border-left: 4px solid #2563eb; padding-left: 0.6rem; }}
     ul {{ list-style-type: none; padding-left: 1.4rem; border-left: 1px solid #d1d5db; margin: 0.25rem 0; }}
     ul.root {{ border-left: none; padding-left: 0.2rem; }}
     li {{ margin: 0.35rem 0; }}
@@ -184,7 +227,7 @@ def build_page():
 </head>
 <body>
   <h1>Albero delle pagine — AI nella PA</h1>
-  <div class="meta">Struttura estratta dal menu di navigazione di GitBook • Ultimo aggiornamento: {now_str}</div>
+  <div class="meta">Struttura estratta da {source_label} • Ultimo aggiornamento: {now_str}</div>
   {tree_html}
 </body>
 </html>
