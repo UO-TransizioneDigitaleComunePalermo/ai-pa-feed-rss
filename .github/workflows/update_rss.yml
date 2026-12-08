@@ -13,28 +13,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Setup Python
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v4
         with:
           python-version: '3.11'
           cache: 'pip'
 
       - name: Installa dipendenze
-        run: pip install -r requirements.txt
+        run: |
+          pip install -r requirements.txt
+          pip install beautifulsoup4 requests
 
       - name: Genera feed.xml e aggiornamenti.md
         run: python generate_rss.py
 
       - name: Genera Mappa del Sito HTML
-        run: |
-          pip install beautifulsoup4 requests
-          python generate_sitemap.py
+        run: python generate_sitemap.py
 
       - name: Commit e push se ci sono aggiornamenti
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add feed.xml aggiornamenti.md albero.html
-          git diff --staged --quiet || (git commit -m "Aggiornamento feed RSS e pagina Markdown" && git push)
+          git diff --staged --quiet || (git commit -m "Aggiornamento feed RSS, Markdown e Mappa Sito" && git push)
