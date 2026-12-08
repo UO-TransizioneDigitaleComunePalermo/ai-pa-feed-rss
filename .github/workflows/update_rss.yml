@@ -27,6 +27,9 @@ jobs:
       - name: Genera feed.xml e aggiornamenti.md
         run: python generate_rss.py
 
+      - name: Genera Mappa del Sito HTML
+        run: python generate_sitemap.py
+
       - name: Commit e push se ci sono aggiornamenti
         run: |
           git config user.name "github-actions[bot]"
