@@ -5,232 +5,348 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mappa del sito — AI nella PA</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; max-width: 940px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; }
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; }
     h1 { border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }
-    .meta { font-size: 0.85rem; color: #6b7280; margin-bottom: 1.8rem; }
-    .section-title { margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; border-left: 4px solid #2563eb; padding-left: 0.6rem; }
+    .meta { font-size: 0.85rem; color: #6b7280; margin-bottom: 1.2rem; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; background: #f9fafb; border: 1px solid #e5e7eb; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1.4rem; }
+    .toolbar input[type="search"], .toolbar input[type="date"] { padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; background: #fff; color: #111827; }
+    .toolbar input[type="search"] { flex: 1 1 240px; }
+    .toolbar label { font-size: 0.85rem; color: #374151; display: flex; align-items: center; gap: 0.35rem; }
+    .toolbar button { padding: 0.45rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #374151; font-size: 0.85rem; cursor: pointer; font-weight: 500; }
+    .toolbar button:hover { background: #f3f4f6; }
+    .count { font-size: 0.85rem; color: #4b5563; margin-left: auto; }
+    .section-title { margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; border-left: 4px solid #2563eb; padding-left: 0.6rem; }
+    .group-label { font-weight: 600; color: #374151; }
     ul { list-style-type: none; padding-left: 1.4rem; border-left: 1px solid #d1d5db; margin: 0.25rem 0; }
     ul.root { border-left: none; padding-left: 0.2rem; }
     li { margin: 0.35rem 0; }
     a { color: #2563eb; text-decoration: none; font-weight: 500; }
     a:hover { text-decoration: underline; }
     .date { font-size: 0.8rem; color: #6b7280; margin-left: 0.4rem; font-weight: normal; }
+    .hidden { display: none !important; }
+    #empty-msg { display: none; padding: 1rem; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; color: #92400e; margin-top: 1rem; }
   </style>
 </head>
 <body>
   <h1>Albero delle pagine — AI nella PA</h1>
-  <div class="meta">Struttura estratta da indice GitBook (llms.txt) • Ultimo aggiornamento: 08/12/2026 19:35 UTC</div>
-  <h2 class='section-title'>Pages</h2>
-<ul class='root'><li>
+  <div class="meta">Struttura estratta da indice GitBook (llms.txt) • Ultimo aggiornamento: 08/12/2026 20:34 UTC</div>
+
+  <div class="toolbar" role="search">
+    <input id="q" type="search" placeholder="Cerca per titolo o parola chiave..." aria-label="Cerca pagina">
+    <label>
+      Aggiornate dal:
+      <input id="from-date" type="date" aria-label="Aggiornate dal">
+    </label>
+    <button id="reset-btn" type="button">Azzera filtri</button>
+    <span id="result-count" class="count"></span>
+  </div>
+
+  <div id="tree-container">
+    <h2 class='section-title'>Pages</h2>
+<ul class='root'><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/ai-pa' target='_blank' rel='noopener'>AI→PA</a>
-</li><li>
+</li><li data-date='2026-12-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/elementi-ai' target='_blank' rel='noopener'>Elementi AI</a> <span class='date'>(2026-12-05)</span>
-</li><li>
+</li><li data-date='2026-12-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/sviluppo-procurement' target='_blank' rel='noopener'>Sviluppo/Procurement</a> <span class='date'>(2026-12-05)</span>
-</li><li>
-<a href='https://transizionedigitale.gitbook.io/ai-pa/info' target='_blank' rel='noopener'>info</a> <span class='date'>(2026-12-07)</span>
-</li><li>
+</li><li data-date='2026-12-08'>
+<a href='https://transizionedigitale.gitbook.io/ai-pa/info' target='_blank' rel='noopener'>info</a> <span class='date'>(2026-12-08)</span>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/policy-ai/llms.txt' target='_blank' rel='noopener'>Policy AI</a>
-<ul><li>
+<ul><li data-date='2026-11-15'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/policy-ai/normativa' target='_blank' rel='noopener'>Normativa</a> <span class='date'>(2026-11-15)</span>
-</li><li>
+</li><li data-date='2026-12-03'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-in-un-comune' target='_blank' rel='noopener'>Policy AI in un comune</a> <span class='date'>(2026-12-03)</span>
-</li><li>
+</li><li data-date='2026-11-28'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti' target='_blank' rel='noopener'>ANAC e AI negli appalti</a> <span class='date'>(2026-11-28)</span>
-</li><li>
+</li><li data-date='2026-11-14'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026' target='_blank' rel='noopener'>Policy AI da LLGG AGID 2026</a> <span class='date'>(2026-11-14)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/llms.txt' target='_blank' rel='noopener'>Autovalutazione AI</a>
-<ul><li>
+<ul><li data-date='2026-11-30'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/autovalutazione-maturita-ai' target='_blank' rel='noopener'>Autovalutazione maturità AI</a> <span class='date'>(2026-11-30)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/fabbisogni-ai/llms.txt' target='_blank' rel='noopener'>Fabbisogni AI</a>
-<ul><li>
+<ul><li data-date='2026-11-28'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/fabbisogni-ai/censimento-fabbisogni-ai' target='_blank' rel='noopener'>Censimento fabbisogni AI</a> <span class='date'>(2026-11-28)</span>
-</li><li>
+</li><li data-date='2026-11-30'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/fabbisogni-ai/registro-sistemi-ai' target='_blank' rel='noopener'>Registro sistemi AI</a> <span class='date'>(2026-11-30)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/adozione-ai/llms.txt' target='_blank' rel='noopener'>Adozione AI</a>
-<ul><li>
+<ul><li data-date='2026-11-25'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/adozione-ai/manuale-adozione-ai-nei-casi-duso' target='_blank' rel='noopener'>Manuale adozione AI nei &quot;casi d&#x27;uso&quot;</a> <span class='date'>(2026-11-25)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/llms.txt' target='_blank' rel='noopener'>Sviluppo AI</a>
-<ul><li>
+<ul><li data-date='2026-12-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai' target='_blank' rel='noopener'>Orchestratore AI</a> <span class='date'>(2026-12-05)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/formazione-ai/llms.txt' target='_blank' rel='noopener'>Formazione AI</a>
-<ul><li>
+<ul><li data-date='2026-11-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/formazione-ai/formazione-ai-pa-in-100-slide' target='_blank' rel='noopener'>Formazione AI→PA in 100 slide</a> <span class='date'>(2026-11-23)</span>
-</li><li>
+</li><li data-date='2026-11-27'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/formazione-ai/formazione-ai-online' target='_blank' rel='noopener'>Formazione AI online</a> <span class='date'>(2026-11-27)</span>
-</li><li>
+</li><li data-date='2026-11-27'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/formazione-ai/vocabolario-ai' target='_blank' rel='noopener'>Vocabolario AI</a> <span class='date'>(2026-11-27)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/errori-ai/llms.txt' target='_blank' rel='noopener'>Errori AI</a>
-<ul><li>
+<ul><li data-date='2026-11-27'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/errori-ai/registrazione-errori-ai' target='_blank' rel='noopener'>Registrazione errori AI</a> <span class='date'>(2026-11-27)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/llms.txt' target='_blank' rel='noopener'>PE</a>
-<ul><li>
+<ul><li data-date='2026-12-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering' target='_blank' rel='noopener'>Prompt engineering</a> <span class='date'>(2026-12-05)</span>
-<ul><li>
+<ul><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.1-che-cose-il-prompt-engineering-e-perche-serve' target='_blank' rel='noopener'>PE.1 Che cos&#x27;è il prompt engineering e perché serve</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.2-le-abitudini-fondamentali-in-sintesi' target='_blank' rel='noopener'>PE.2 Le abitudini fondamentali in sintesi</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.3-sii-esplicito-e-chiaro' target='_blank' rel='noopener'>PE.3 Sii esplicito e chiaro</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.4-fornisci-contesto-e-motivazione' target='_blank' rel='noopener'>PE.4 Fornisci contesto e motivazione</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.5-sii-specifico' target='_blank' rel='noopener'>PE.5 Sii specifico</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.6-usa-gli-esempi' target='_blank' rel='noopener'>PE.6 Usa gli esempi</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.7-dai-il-permesso-di-dire-non-lo-so' target='_blank' rel='noopener'>PE.7 Dai il permesso di dire «non lo so»</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.8-ragionare-passo-dopo-passo' target='_blank' rel='noopener'>PE.8 Ragionare passo dopo passo</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.9-controllare-il-formato-della-risposta' target='_blank' rel='noopener'>PE.9 Controllare il formato della risposta</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.10-dividere-un-compito-complesso-in-passaggi' target='_blank' rel='noopener'>PE.10 Dividere un compito complesso in passaggi</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.11-mettere-insieme-piu-tecniche' target='_blank' rel='noopener'>PE.11 Mettere insieme più tecniche</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.12-scegliere-la-tecnica-giusta' target='_blank' rel='noopener'>PE.12 Scegliere la tecnica giusta</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.13-risolvere-i-problemi-piu-comuni' target='_blank' rel='noopener'>PE.13 Risolvere i problemi più comuni</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.14-gli-errori-da-evitare' target='_blank' rel='noopener'>PE.14 Gli errori da evitare</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.15-lavorare-con-testi-lunghi' target='_blank' rel='noopener'>PE.15 Lavorare con testi lunghi</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.16-tecniche-di-cui-hai-sentito-parlare' target='_blank' rel='noopener'>PE.16 Tecniche «di cui hai sentito parlare»</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.17-valutare-e-migliorare-i-tuoi-prompt' target='_blank' rel='noopener'>PE.17 Valutare e migliorare i tuoi prompt</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-scheda-rapida-da-tenere-accanto-alla-tastiera' target='_blank' rel='noopener'>PE. Scheda rapida da tenere accanto alla tastiera</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-appendice-a-approfondimenti-tecnici-per-utenti-esperti' target='_blank' rel='noopener'>PE. Appendice A - Approfondimenti tecnici per utenti esperti</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-10-24'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-appendice-b-registro-dei-miei-prompt' target='_blank' rel='noopener'>PE. Appendice B – Registro dei miei prompt</a> <span class='date'>(2026-10-24)</span>
-</li><li>
+</li><li data-date='2026-11-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-few-shot-prompting' target='_blank' rel='noopener'>PE. Few-shot prompting</a> <span class='date'>(2026-11-05)</span>
-</li><li>
+</li><li data-date='2026-11-19'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-dallintuizione-allingegneria' target='_blank' rel='noopener'>PE. Dall&#x27;intuizione all&#x27;ingegneria</a> <span class='date'>(2026-11-19)</span>
-</li><li>
+</li><li data-date='2026-12-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-prompt-utili' target='_blank' rel='noopener'>PE. Prompt utili</a> <span class='date'>(2026-12-05)</span>
 </li></ul>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/llms.txt' target='_blank' rel='noopener'>Skill</a>
-<ul><li>
+<ul><li data-date='2026-11-07'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill' target='_blank' rel='noopener'>Skill</a> <span class='date'>(2026-11-07)</span>
-<ul><li>
+<ul><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/1.-a-chi-serve-questo-manuale' target='_blank' rel='noopener'>1. A chi serve questo manuale</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/2.-che-cose-una-skill' target='_blank' rel='noopener'>2. Che cos&#x27;è una SKILL</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/3.-prima-di-cominciare-scegliere-il-processo-giusto' target='_blank' rel='noopener'>3. Prima di cominciare: scegliere il processo giusto</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/4.-anatomia-di-una-skill-gli-elementi-da-scrivere' target='_blank' rel='noopener'>4. Anatomia di una SKILL: gli elementi da scrivere</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/5.-il-metodo-in-otto-passi-per-costruire-una-skill' target='_blank' rel='noopener'>5. Il metodo in otto passi per costruire una SKILL</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/6.-scrivere-bene-le-istruzioni' target='_blank' rel='noopener'>6. Scrivere bene le istruzioni</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/7.-otto-casi-pratici-completi' target='_blank' rel='noopener'>7. Otto casi pratici completi</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/8.-skill-piu-avanzate-file-di-supporto-passaggi-e-collegamenti' target='_blank' rel='noopener'>8. Skill più avanzate: file di supporto, passaggi e collegamenti</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/9.-human-in-the-loop-la-persona-resta-al-centro' target='_blank' rel='noopener'>9. Human in the loop: la persona resta al centro</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-11-13'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/10.-dati-personali-norme-e-policy-lavorare-in-sicurezza' target='_blank' rel='noopener'>10. Dati personali, norme e policy: lavorare in sicurezza</a> <span class='date'>(2026-11-13)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/11.-verificare-lefficienza-di-una-skill' target='_blank' rel='noopener'>11. Verificare l&#x27;efficienza di una SKILL</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/12.-migliorare-le-skill-nel-tempo' target='_blank' rel='noopener'>12. Migliorare le SKILL nel tempo</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-26'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/13.-documentare-le-skill-scheda-e-metadati' target='_blank' rel='noopener'>13. Documentare le SKILL: scheda e metadati</a> <span class='date'>(2026-10-26)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/14.-archiviare-le-skill-e-renderle-consultabili' target='_blank' rel='noopener'>14. Archiviare le SKILL e renderle consultabili</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/15.-avviare-le-skill-in-un-ufficio-il-piano-dei-90-giorni' target='_blank' rel='noopener'>15. Avviare le SKILL in un ufficio: il piano dei 90 giorni</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/16.-domande-frequenti-faq' target='_blank' rel='noopener'>16. Domande frequenti (FAQ)</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-11-19'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/17.-le-skill-in-un-piccolo-ente' target='_blank' rel='noopener'>17. Le SKILL in un piccolo Ente</a> <span class='date'>(2026-11-19)</span>
-</li><li>
+</li><li data-date='2026-12-03'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/18.-pratica-skill-su-gemini-pro-con-notebook' target='_blank' rel='noopener'>18. Pratica - skill su Gemini Pro con Notebook</a> <span class='date'>(2026-12-03)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-a.-modello-vuoto-di-skill-md' target='_blank' rel='noopener'>Allegato A. Modello vuoto di SKILL.md</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-b.-scheda-di-valutazione-di-una-skill' target='_blank' rel='noopener'>Allegato B. Scheda di valutazione di una SKILL</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-c.-checklist-del-revisore-da-stampare' target='_blank' rel='noopener'>Allegato C. Checklist del revisore (da stampare)</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-d.-scheda-di-analisi-dei-requisiti' target='_blank' rel='noopener'>Allegato D. Scheda di analisi dei requisiti</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-10-26'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-e.-checklist-di-conformita-privacy-norme-policy' target='_blank' rel='noopener'>Allegato E. Checklist di conformità (privacy, norme, policy)</a> <span class='date'>(2026-10-26)</span>
-</li><li>
+</li><li data-date='2026-10-23'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-f.-glossario' target='_blank' rel='noopener'>Allegato F. Glossario</a> <span class='date'>(2026-10-23)</span>
-</li><li>
+</li><li data-date='2026-11-14'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-g.-riferimenti-normativi-e-fonti-da-consultare' target='_blank' rel='noopener'>Allegato G. Riferimenti normativi e fonti da consultare</a> <span class='date'>(2026-11-14)</span>
 </li></ul>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/rag/llms.txt' target='_blank' rel='noopener'>RAG</a>
-<ul><li>
+<ul><li data-date='2026-12-05'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/rag/gestione-documentale-per-lanalisi-ai' target='_blank' rel='noopener'>Gestione documentale per l&#x27;analisi AI</a> <span class='date'>(2026-12-05)</span>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/llms.txt' target='_blank' rel='noopener'>Cert-AgID AI</a>
-<ul><li>
+<ul><li data-date='2026-12-04'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid' target='_blank' rel='noopener'>Studi CERT-AGID</a> <span class='date'>(2026-12-04)</span>
-<ul><li>
+<ul><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/1.-explosive-prompts-quando-una-prompt-injection-diventa-unazione-ritardata' target='_blank' rel='noopener'>1. Explosive Prompts: quando una prompt injection diventa un&#x27;azione ritardata</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/2.-sicurezza-e-performance-nel-path-mtp' target='_blank' rel='noopener'>2. Sicurezza e performance nel path MTP</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/3.-analisi-malware-agentica-esperienze-e-metriche-sul-campo' target='_blank' rel='noopener'>3. Analisi malware agentica: esperienze e metriche sul campo</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/4.-analisi-di-sicurezza-su-implementazioni-mcp-open-source' target='_blank' rel='noopener'>4. Analisi di sicurezza su implementazioni MCP open source</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/5.-la-geometria-del-rifiuto-nei-modelli-linguistici' target='_blank' rel='noopener'>5. La geometria del rifiuto nei modelli linguistici</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/6.-coerenza-narrativa-e-vincoli-sicurezza-in-llm-che-controllano-accessi-a-sistemi-della-pa' target='_blank' rel='noopener'>6. Coerenza narrativa e vincoli sicurezza in LLM che controllano accessi a sistemi della PA</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/7.-bias-di-autorita-nei-modelli-rag.-quando-le-istruzioni-prevalgono-sui-fatti' target='_blank' rel='noopener'>7. Bias di autorità nei modelli RAG. Quando le istruzioni prevalgono sui fatti</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/8.-analisi-del-rifiuto-nei-modelli-linguistici' target='_blank' rel='noopener'>8. Analisi del rifiuto nei modelli linguistici</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-11-11'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/9.-agenti-ia-e-sicurezza.-comprendere-per-governare' target='_blank' rel='noopener'>9. Agenti IA e Sicurezza. Comprendere per governare</a> <span class='date'>(2026-11-11)</span>
-</li><li>
+</li><li data-date='2026-12-04'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/10.-la-backdoor-attende-il-suo-turno' target='_blank' rel='noopener'>10. La backdoor attende il suo turno</a> <span class='date'>(2026-12-04)</span>
 </li></ul>
 </li></ul>
-</li><li>
+</li><li data-date=''>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/llms.txt' target='_blank' rel='noopener'>Linkografia e News</a>
-<ul><li>
+<ul><li data-date='2026-11-13'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili' target='_blank' rel='noopener'>Link utili</a> <span class='date'>(2026-11-13)</span>
-</li><li>
+</li><li data-date='2026-12-06'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti' target='_blank' rel='noopener'>News rilevanti</a> <span class='date'>(2026-12-06)</span>
-<ul><li>
+<ul><li data-date='2026-12-06'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe' target='_blank' rel='noopener'>5.12.2026 Vademecum sulla transizione alla crittografia quantum-safe</a> <span class='date'>(2026-12-06)</span>
-</li><li>
+</li><li data-date='2026-12-02'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/11.11.2026-corte-cassazione-e-hitl' target='_blank' rel='noopener'>11.11.2026 Corte Cassazione e HITL</a> <span class='date'>(2026-12-02)</span>
-</li><li>
+</li><li data-date='2026-11-22'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/9.11.2026-linee-guida-adozione-ia-nella-pa-in-un-video' target='_blank' rel='noopener'>9.11.2026 Linee guida adozione IA nella PA in un video</a> <span class='date'>(2026-11-22)</span>
-</li><li>
+</li><li data-date='2026-11-09'>
 <a href='https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/7.10.2026-garante-privacy-e-ai' target='_blank' rel='noopener'>7.10.2026 Garante privacy e AI</a> <span class='date'>(2026-11-09)</span>
 </li></ul>
 </li></ul>
 </li></ul>
+  </div>
+  <div id="empty-msg">Nessuna pagina corrisponde ai filtri selezionati.</div>
+
+  <script>
+    (function () {
+      const qInput = document.getElementById('q');
+      const dateInput = document.getElementById('from-date');
+      const resetBtn = document.getElementById('reset-btn');
+      const container = document.getElementById('tree-container');
+      const countEl = document.getElementById('result-count');
+      const emptyMsg = document.getElementById('empty-msg');
+
+      const allLis = Array.from(container.querySelectorAll('li'));
+      const totalLinks = container.querySelectorAll('li a').length;
+
+      function applyFilters() {
+        const term = qInput.value.trim().toLowerCase();
+        const minDate = dateInput.value; // formato YYYY-MM-DD
+
+        // Reset visibilità
+        allLis.forEach(li => li.classList.remove('hidden'));
+
+        // Determina quali <li> corrispondono direttamente ai filtri
+        const matchedLis = new Set();
+        allLis.forEach(li => {
+          const link = li.querySelector(':scope > a');
+          const text = (link ? link.textContent : li.textContent || '').toLowerCase();
+          const liDate = li.getAttribute('data-date') || '';
+
+          const matchesText = !term || text.includes(term);
+          const matchesDate = !minDate || (liDate && liDate >= minDate);
+
+          if (matchesText && matchesDate) {
+            matchedLis.add(li);
+          }
+        });
+
+        // Mantieni visibili i genitori dei nodi che corrispondono
+        const keepLis = new Set(matchedLis);
+        matchedLis.forEach(li => {
+          let parent = li.parentElement ? li.parentElement.closest('li') : null;
+          while (parent) {
+            keepLis.add(parent);
+            parent = parent.parentElement ? parent.parentElement.closest('li') : null;
+          }
+        });
+
+        allLis.forEach(li => {
+          if (!keepLis.has(li)) {
+            li.classList.add('hidden');
+          }
+        });
+
+        // Nascondi le intestazioni di sezione (h2) che non hanno alcuna voce visibile sotto di sé
+        const headings = Array.from(container.querySelectorAll('h2.section-title'));
+        headings.forEach(h2 => {
+          let hasVisible = false;
+          let sib = h2.nextElementSibling;
+          while (sib && !sib.matches('h2.section-title')) {
+            if (sib.matches('ul')) {
+              const visibleItems = Array.from(sib.querySelectorAll('li')).filter(
+                item => !item.classList.contains('hidden') && item.querySelector(':scope > a')
+              );
+              if (visibleItems.length > 0) {
+                hasVisible = true;
+                break;
+              }
+            }
+            sib = sib.nextElementSibling;
+          }
+          h2.classList.toggle('hidden', !hasVisible);
+        });
+
+        // Conteggio pagine visibili con link
+        const visibleLinks = Array.from(container.querySelectorAll('li:not(.hidden) > a')).length;
+        const isFiltered = Boolean(term || minDate);
+        countEl.textContent = isFiltered
+          ? `Trovate ${visibleLinks} su ${totalLinks} pagine`
+          : `${totalLinks} pagine totali`;
+        emptyMsg.style.display = visibleLinks === 0 ? 'block' : 'none';
+      }
+
+      qInput.addEventListener('input', applyFilters);
+      dateInput.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', () => {
+        qInput.value = '';
+        dateInput.value = '';
+        applyFilters();
+        qInput.focus();
+      });
+
+      applyFilters();
+    })();
+  </script>
 </body>
 </html>
