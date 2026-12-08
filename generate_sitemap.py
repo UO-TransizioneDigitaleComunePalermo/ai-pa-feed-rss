@@ -62,13 +62,19 @@ def is_clickable_page(url, valid_urls):
     """Restituisce True solo se l'URL corrisponde a una pagina reale presente nella sitemap."""
     if not url:
         return False
-    # Se ci sono URL in sitemap, consideriamo pagina reale quelli presenti lì
-    # (escludendo eventuali /llms.txt o URL non presenti)
     if url.endswith("/llms.txt"):
         return False
     if valid_urls:
         return url in valid_urls
     return True
+
+
+def make_non_clickable_node(title_escaped):
+    return (
+        f"<span class='node-label'>"
+        f"<span class='node-icon' aria-hidden='true'>📁</span>"
+        f"{title_escaped}</span>"
+    )
 
 
 def find_sidebar_toc(soup):
@@ -113,15 +119,14 @@ def render_ul_from_dom(ul_tag, dates, valid_urls, is_root=False):
                     f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{html.escape(title)}</a>{badge}"
                 )
             else:
-                # Nodo senza pagina web reale: non cliccabile e con stile distinto
-                parts.append(f"<span class='node-label'>{html.escape(title)}</span>")
+                parts.append(make_non_clickable_node(html.escape(title)))
         else:
             clone = BeautifulSoup(str(li), "html.parser")
             for u in clone.find_all("ul"):
                 u.decompose()
             group_title = " ".join(clone.get_text(" ", strip=True).split())
             if group_title:
-                parts.append(f"<span class='node-label'>{html.escape(group_title)}</span>")
+                parts.append(make_non_clickable_node(html.escape(group_title)))
 
         for sub_ul in sub_uls:
             sub_rendered = render_ul_from_dom(sub_ul, dates, valid_urls, is_root=False)
@@ -206,7 +211,7 @@ def extract_from_llms(dates, valid_urls):
                 node_html = f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{title}</a>{badge}"
             else:
                 data_date = " data-date=''"
-                node_html = f"<span class='node-label'>{title}</span>"
+                node_html = make_non_clickable_node(title)
 
             if not indent_stack:
                 indent_stack.append(depth)
@@ -257,7 +262,8 @@ def build_page():
     .toolbar button:hover {{ background: #f3f4f6; }}
     .count {{ font-size: 0.85rem; color: #4b5563; margin-left: auto; }}
     .section-title {{ margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; border-left: 4px solid #2563eb; padding-left: 0.6rem; }}
-    .node-label {{ font-weight: 600; color: #4b5563; font-style: italic; }}
+    .node-label {{ font-weight: 600; color: #4b5563; font-style: italic; display: inline-flex; align-items: center; gap: 0.35rem; }}
+    .node-icon {{ font-style: normal; opacity: 0.85; }}
     ul {{ list-style-type: none; padding-left: 1.4rem; border-left: 1px solid #d1d5db; margin: 0.25rem 0; }}
     ul.root {{ border-left: none; padding-left: 0.2rem; }}
     li {{ margin: 0.35rem 0; }}
