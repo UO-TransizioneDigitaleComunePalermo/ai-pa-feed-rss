@@ -251,12 +251,13 @@ def build_page():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mappa del sito — AI nella PA</title>
   <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; }}
-    h1 {{ border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }}
-    .meta {{ font-size: 0.85rem; color: #6b7280; margin-bottom: 1.2rem; }}
-    .toolbar {{ display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; background: #f9fafb; border: 1px solid #e5e7eb; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1.4rem; }}
+    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 0 auto 2.5rem; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; background: #ffffff; }}
+    .sticky-header {{ position: sticky; top: 0; z-index: 20; background: #ffffff; padding: 1.2rem 0 0.85rem; border-bottom: 1px solid #e5e7eb; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05); }}
+    h1 {{ border-bottom: 2px solid #e5e7eb; padding-bottom: 0.45rem; margin: 0 0 0.25rem; font-size: 1.75rem; }}
+    .meta {{ font-size: 0.85rem; color: #6b7280; margin-bottom: 0.85rem; }}
+    .toolbar {{ display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; background: #f9fafb; border: 1px solid #e5e7eb; padding: 0.75rem 0.95rem; border-radius: 8px; margin-bottom: 0; }}
     .toolbar input[type="search"], .toolbar input[type="date"] {{ padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; background: #fff; color: #111827; }}
-    .toolbar input[type="search"] {{ flex: 1 1 240px; }}
+    .toolbar input[type="search"] {{ flex: 1 1 240px; min-width: 0; }}
     .toolbar label {{ font-size: 0.85rem; color: #374151; display: flex; align-items: center; gap: 0.35rem; }}
     .toolbar button {{ padding: 0.45rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #374151; font-size: 0.85rem; cursor: pointer; font-weight: 500; }}
     .toolbar button:hover {{ background: #f3f4f6; }}
@@ -272,20 +273,34 @@ def build_page():
     .date {{ font-size: 0.8rem; color: #6b7280; margin-left: 0.4rem; font-weight: normal; }}
     .hidden {{ display: none !important; }}
     #empty-msg {{ display: none; padding: 1rem; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; color: #92400e; margin-top: 1rem; }}
+    @media (max-width: 640px) {{
+      body {{ padding: 0 0.85rem; }}
+      .sticky-header {{ padding: 0.6rem 0 0.55rem; }}
+      h1 {{ font-size: 1.2rem; padding-bottom: 0.3rem; border-bottom-width: 1px; }}
+      .meta {{ display: none; }}
+      .toolbar {{ gap: 0.45rem; padding: 0.55rem 0.65rem; }}
+      .toolbar input[type="search"], .toolbar input[type="date"] {{ padding: 0.38rem 0.5rem; font-size: 0.85rem; }}
+      .toolbar input[type="search"] {{ flex: 1 1 100%; }}
+      .toolbar label, .toolbar button, .count {{ font-size: 0.8rem; }}
+      .count {{ margin-left: 0; width: 100%; }}
+      ul {{ padding-left: 1rem; }}
+    }}
   </style>
 </head>
 <body>
-  <h1>Albero delle pagine — AI nella PA</h1>
-  <div class="meta">Struttura estratta da {source_label} • Ultimo aggiornamento: {now_str}</div>
+  <div class="sticky-header">
+    <h1>Albero delle pagine — AI nella PA</h1>
+    <div class="meta">Struttura estratta da {source_label} • Ultimo aggiornamento: {now_str}</div>
 
-  <div class="toolbar" role="search">
-    <input id="q" type="search" placeholder="Cerca per titolo o parola chiave..." aria-label="Cerca pagina">
-    <label>
-      Aggiornate dal:
-      <input id="from-date" type="date" aria-label="Aggiornate dal">
-    </label>
-    <button id="reset-btn" type="button">Azzera filtri</button>
-    <span id="result-count" class="count"></span>
+    <div class="toolbar" role="search">
+      <input id="q" type="search" placeholder="Cerca per titolo o parola chiave..." aria-label="Cerca pagina">
+      <label>
+        Aggiornate dal:
+        <input id="from-date" type="date" aria-label="Aggiornate dal">
+      </label>
+      <button id="reset-btn" type="button">Azzera filtri</button>
+      <span id="result-count" class="count"></span>
+    </div>
   </div>
 
   <div id="tree-container">
