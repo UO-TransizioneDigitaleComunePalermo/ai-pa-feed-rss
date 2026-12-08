@@ -79,6 +79,7 @@ def render_ul_from_dom(ul_tag, dates, is_root=False):
 
         sub_uls = [u for u in li.find_all("ul") if u.find_parent("li") == li]
         parts = []
+        li_date = ""
 
         if direct_link:
             title = " ".join(direct_link.get_text(" ", strip=True).split())
@@ -86,6 +87,7 @@ def render_ul_from_dom(ul_tag, dates, is_root=False):
             if "gitbook.com" in url and "gitbook.io" not in url:
                 continue
             lastmod = dates.get(url, "")
+            li_date = lastmod
             badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
             parts.append(
                 f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{html.escape(title)}</a>{badge}"
@@ -96,7 +98,7 @@ def render_ul_from_dom(ul_tag, dates, is_root=False):
                 u.decompose()
             group_title = " ".join(clone.get_text(" ", strip=True).split())
             if group_title:
-                parts.append(f"<div class='section-title'>{html.escape(group_title)}</div>")
+                parts.append(f"<div class='group-label'>{html.escape(group_title)}</div>")
 
         for sub_ul in sub_uls:
             sub_rendered = render_ul_from_dom(sub_ul, dates, is_root=False)
@@ -104,7 +106,8 @@ def render_ul_from_dom(ul_tag, dates, is_root=False):
                 parts.append(sub_rendered)
 
         if parts:
-            items_html.append(f"<li>{''.join(parts)}</li>")
+            data_date = f" data-date='{html.escape(li_date)}'" if li_date else " data-date=''"
+            items_html.append(f"<li{data_date}>{''.join(parts)}</li>")
 
     if not items_html:
         return ""
@@ -174,20 +177,21 @@ def extract_from_llms(dates):
             url = normalize_href(lm.group(3))
             lastmod = dates.get(url, "")
             badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
+            data_date = f" data-date='{html.escape(lastmod)}'" if lastmod else " data-date=''"
 
             if not indent_stack:
                 indent_stack.append(depth)
-                out.append("<ul class='root'><li>")
+                out.append("<ul class='root'><li" + data_date + ">")
             elif depth > indent_stack[-1]:
                 indent_stack.append(depth)
-                out.append("<ul><li>")
+                out.append("<ul><li" + data_date + ">")
             elif depth == indent_stack[-1]:
-                out.append("</li><li>")
+                out.append("</li><li" + data_date + ">")
             else:
                 while len(indent_stack) > 1 and indent_stack[-1] > depth:
                     indent_stack.pop()
                     out.append("</li></ul>")
-                out.append("</li><li>")
+                out.append("</li><li" + data_date + ">")
             out.append(f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{title}</a>{badge}")
 
     close_lists(0)
@@ -213,22 +217,138 @@ def build_page():
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mappa del sito — AI nella PA</title>
   <style>
-    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 940px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; }}
+    body {{ font-family: system-ui, -apple-system, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.65; color: #1f2937; }}
     h1 {{ border-bottom: 2px solid #e5e7eb; padding-bottom: 0.5rem; margin-bottom: 0.25rem; }}
-    .meta {{ font-size: 0.85rem; color: #6b7280; margin-bottom: 1.8rem; }}
-    .section-title {{ margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; border-left: 4px solid #2563eb; padding-left: 0.6rem; }}
+    .meta {{ font-size: 0.85rem; color: #6b7280; margin-bottom: 1.2rem; }}
+    .toolbar {{ display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; background: #f9fafb; border: 1px solid #e5e7eb; padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 1.4rem; }}
+    .toolbar input[type="search"], .toolbar input[type="date"] {{ padding: 0.45rem 0.65rem; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 0.9rem; background: #fff; color: #111827; }}
+    .toolbar input[type="search"] {{ flex: 1 1 240px; }}
+    .toolbar label {{ font-size: 0.85rem; color: #374151; display: flex; align-items: center; gap: 0.35rem; }}
+    .toolbar button {{ padding: 0.45rem 0.8rem; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; color: #374151; font-size: 0.85rem; cursor: pointer; font-weight: 500; }}
+    .toolbar button:hover {{ background: #f3f4f6; }}
+    .count {{ font-size: 0.85rem; color: #4b5563; margin-left: auto; }}
+    .section-title {{ margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; border-left: 4px solid #2563eb; padding-left: 0.6rem; }}
+    .group-label {{ font-weight: 600; color: #374151; }}
     ul {{ list-style-type: none; padding-left: 1.4rem; border-left: 1px solid #d1d5db; margin: 0.25rem 0; }}
     ul.root {{ border-left: none; padding-left: 0.2rem; }}
     li {{ margin: 0.35rem 0; }}
     a {{ color: #2563eb; text-decoration: none; font-weight: 500; }}
     a:hover {{ text-decoration: underline; }}
     .date {{ font-size: 0.8rem; color: #6b7280; margin-left: 0.4rem; font-weight: normal; }}
+    .hidden {{ display: none !important; }}
+    #empty-msg {{ display: none; padding: 1rem; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 6px; color: #92400e; margin-top: 1rem; }}
   </style>
 </head>
 <body>
   <h1>Albero delle pagine — AI nella PA</h1>
   <div class="meta">Struttura estratta da {source_label} • Ultimo aggiornamento: {now_str}</div>
-  {tree_html}
+
+  <div class="toolbar" role="search">
+    <input id="q" type="search" placeholder="Cerca per titolo o parola chiave..." aria-label="Cerca pagina">
+    <label>
+      Aggiornate dal:
+      <input id="from-date" type="date" aria-label="Aggiornate dal">
+    </label>
+    <button id="reset-btn" type="button">Azzera filtri</button>
+    <span id="result-count" class="count"></span>
+  </div>
+
+  <div id="tree-container">
+    {tree_html}
+  </div>
+  <div id="empty-msg">Nessuna pagina corrisponde ai filtri selezionati.</div>
+
+  <script>
+    (function () {{
+      const qInput = document.getElementById('q');
+      const dateInput = document.getElementById('from-date');
+      const resetBtn = document.getElementById('reset-btn');
+      const container = document.getElementById('tree-container');
+      const countEl = document.getElementById('result-count');
+      const emptyMsg = document.getElementById('empty-msg');
+
+      const allLis = Array.from(container.querySelectorAll('li'));
+      const totalLinks = container.querySelectorAll('li a').length;
+
+      function applyFilters() {{
+        const term = qInput.value.trim().toLowerCase();
+        const minDate = dateInput.value; // formato YYYY-MM-DD
+
+        // Reset visibilità
+        allLis.forEach(li => li.classList.remove('hidden'));
+
+        // Determina quali <li> corrispondono direttamente ai filtri
+        const matchedLis = new Set();
+        allLis.forEach(li => {{
+          const link = li.querySelector(':scope > a');
+          const text = (link ? link.textContent : li.textContent || '').toLowerCase();
+          const liDate = li.getAttribute('data-date') || '';
+
+          const matchesText = !term || text.includes(term);
+          const matchesDate = !minDate || (liDate && liDate >= minDate);
+
+          if (matchesText && matchesDate) {{
+            matchedLis.add(li);
+          }}
+        }});
+
+        // Mantieni visibili i genitori dei nodi che corrispondono
+        const keepLis = new Set(matchedLis);
+        matchedLis.forEach(li => {{
+          let parent = li.parentElement ? li.parentElement.closest('li') : null;
+          while (parent) {{
+            keepLis.add(parent);
+            parent = parent.parentElement ? parent.parentElement.closest('li') : null;
+          }}
+        }});
+
+        allLis.forEach(li => {{
+          if (!keepLis.has(li)) {{
+            li.classList.add('hidden');
+          }}
+        }});
+
+        // Nascondi le intestazioni di sezione (h2) che non hanno alcuna voce visibile sotto di sé
+        const headings = Array.from(container.querySelectorAll('h2.section-title'));
+        headings.forEach(h2 => {{
+          let hasVisible = false;
+          let sib = h2.nextElementSibling;
+          while (sib && !sib.matches('h2.section-title')) {{
+            if (sib.matches('ul')) {{
+              const visibleItems = Array.from(sib.querySelectorAll('li')).filter(
+                item => !item.classList.contains('hidden') && item.querySelector(':scope > a')
+              );
+              if (visibleItems.length > 0) {{
+                hasVisible = true;
+                break;
+              }}
+            }}
+            sib = sib.nextElementSibling;
+          }}
+          h2.classList.toggle('hidden', !hasVisible);
+        }});
+
+        // Conteggio pagine visibili con link
+        const visibleLinks = Array.from(container.querySelectorAll('li:not(.hidden) > a')).length;
+        const isFiltered = Boolean(term || minDate);
+        countEl.textContent = isFiltered
+          ? `Trovate ${{visibleLinks}} su ${{totalLinks}} pagine`
+          : `${{totalLinks}} pagine totali`;
+        emptyMsg.style.display = visibleLinks === 0 ? 'block' : 'none';
+      }}
+
+      qInput.addEventListener('input', applyFilters);
+      dateInput.addEventListener('change', applyFilters);
+      resetBtn.addEventListener('click', () => {{
+        qInput.value = '';
+        dateInput.value = '';
+        applyFilters();
+        qInput.focus();
+      }});
+
+      applyFilters();
+    }})();
+  </script>
 </body>
 </html>
 """
