@@ -18,8 +18,10 @@ HEADERS = {
 }
 
 
-def get_lastmod_map():
+def get_sitemap_data():
+    """Restituisce (dates_dict, valid_urls_set) da sitemap-pages.xml."""
     dates = {}
+    valid_urls = set()
     try:
         resp = requests.get(SITEMAP_URL, headers=HEADERS, timeout=30)
         resp.raise_for_status()
@@ -30,6 +32,7 @@ def get_lastmod_map():
             lastmod = url_el.find("sm:lastmod", ns)
             if loc is not None and loc.text:
                 clean = loc.text.strip().rstrip("/")
+                valid_urls.add(clean)
                 dates[clean] = (
                     lastmod.text.strip()[:10]
                     if (lastmod is not None and lastmod.text)
@@ -37,11 +40,13 @@ def get_lastmod_map():
                 )
     except Exception as e:
         print(f"Avviso sitemap-pages.xml: {e}")
-    return dates
+    return dates, valid_urls
 
 
 def normalize_href(href):
-    href = href.strip()
+    href = (href or "").strip()
+    if not href or href == "#":
+        return ""
     if href.startswith("/"):
         full = "https://transizionedigitale.gitbook.io" + href
     elif href.startswith("http"):
@@ -51,6 +56,19 @@ def normalize_href(href):
     parsed = urlparse(full)
     clean = f"{parsed.scheme}://{parsed.netloc}{parsed.path}".rstrip("/")
     return re.sub(r"\.md$", "", clean)
+
+
+def is_clickable_page(url, valid_urls):
+    """Restituisce True solo se l'URL corrisponde a una pagina reale presente nella sitemap."""
+    if not url:
+        return False
+    # Se ci sono URL in sitemap, consideriamo pagina reale quelli presenti lì
+    # (escludendo eventuali /llms.txt o URL non presenti)
+    if url.endswith("/llms.txt"):
+        return False
+    if valid_urls:
+        return url in valid_urls
+    return True
 
 
 def find_sidebar_toc(soup):
@@ -68,7 +86,7 @@ def find_sidebar_toc(soup):
     return best_node if best_count >= 3 else None
 
 
-def render_ul_from_dom(ul_tag, dates, is_root=False):
+def render_ul_from_dom(ul_tag, dates, valid_urls, is_root=False):
     items_html = []
     for li in ul_tag.find_all("li", recursive=False):
         direct_link = None
@@ -86,22 +104,27 @@ def render_ul_from_dom(ul_tag, dates, is_root=False):
             url = normalize_href(direct_link["href"])
             if "gitbook.com" in url and "gitbook.io" not in url:
                 continue
-            lastmod = dates.get(url, "")
-            li_date = lastmod
-            badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
-            parts.append(
-                f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{html.escape(title)}</a>{badge}"
-            )
+
+            if is_clickable_page(url, valid_urls):
+                lastmod = dates.get(url, "")
+                li_date = lastmod
+                badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
+                parts.append(
+                    f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{html.escape(title)}</a>{badge}"
+                )
+            else:
+                # Nodo senza pagina web reale: non cliccabile e con stile distinto
+                parts.append(f"<span class='node-label'>{html.escape(title)}</span>")
         else:
             clone = BeautifulSoup(str(li), "html.parser")
             for u in clone.find_all("ul"):
                 u.decompose()
             group_title = " ".join(clone.get_text(" ", strip=True).split())
             if group_title:
-                parts.append(f"<div class='group-label'>{html.escape(group_title)}</div>")
+                parts.append(f"<span class='node-label'>{html.escape(group_title)}</span>")
 
         for sub_ul in sub_uls:
-            sub_rendered = render_ul_from_dom(sub_ul, dates, is_root=False)
+            sub_rendered = render_ul_from_dom(sub_ul, dates, valid_urls, is_root=False)
             if sub_rendered:
                 parts.append(sub_rendered)
 
@@ -115,7 +138,7 @@ def render_ul_from_dom(ul_tag, dates, is_root=False):
     return f"<ul{cls}>\n" + "\n".join(items_html) + "\n</ul>"
 
 
-def extract_from_sidebar(dates):
+def extract_from_sidebar(dates, valid_urls):
     try:
         resp = requests.get(BASE_URL, headers=HEADERS, timeout=30)
         resp.raise_for_status()
@@ -137,7 +160,7 @@ def extract_from_sidebar(dates):
                 g_text = " ".join(prev.get_text(" ", strip=True).split())
                 if g_text:
                     blocks.append(f"<h2 class='section-title'>{html.escape(g_text)}</h2>")
-            rendered = render_ul_from_dom(ul, dates, is_root=True)
+            rendered = render_ul_from_dom(ul, dates, valid_urls, is_root=True)
             if rendered:
                 blocks.append(rendered)
         return "\n".join(blocks)
@@ -146,7 +169,7 @@ def extract_from_sidebar(dates):
         return ""
 
 
-def extract_from_llms(dates):
+def extract_from_llms(dates, valid_urls):
     resp = requests.get(LLMS_URL, headers=HEADERS, timeout=30)
     resp.raise_for_status()
     out = []
@@ -175,9 +198,15 @@ def extract_from_llms(dates):
             depth = (spaces // 2) + 1
             title = html.escape(lm.group(2).strip())
             url = normalize_href(lm.group(3))
-            lastmod = dates.get(url, "")
-            badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
-            data_date = f" data-date='{html.escape(lastmod)}'" if lastmod else " data-date=''"
+
+            if is_clickable_page(url, valid_urls):
+                lastmod = dates.get(url, "")
+                badge = f" <span class='date'>({lastmod})</span>" if lastmod else ""
+                data_date = f" data-date='{html.escape(lastmod)}'" if lastmod else " data-date=''"
+                node_html = f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{title}</a>{badge}"
+            else:
+                data_date = " data-date=''"
+                node_html = f"<span class='node-label'>{title}</span>"
 
             if not indent_stack:
                 indent_stack.append(depth)
@@ -192,21 +221,21 @@ def extract_from_llms(dates):
                     indent_stack.pop()
                     out.append("</li></ul>")
                 out.append("</li><li" + data_date + ">")
-            out.append(f"<a href='{html.escape(url)}' target='_blank' rel='noopener'>{title}</a>{badge}")
+            out.append(node_html)
 
     close_lists(0)
     return "\n".join(out)
 
 
 def build_page():
-    dates = get_lastmod_map()
+    dates, valid_urls = get_sitemap_data()
     source_label = "menu di navigazione di GitBook"
-    tree_html = extract_from_sidebar(dates)
+    tree_html = extract_from_sidebar(dates, valid_urls)
 
     if not tree_html.strip():
         print("Menu HTML non disponibile staticamente, uso llms.txt come fallback...")
         source_label = "indice GitBook (llms.txt)"
-        tree_html = extract_from_llms(dates)
+        tree_html = extract_from_llms(dates, valid_urls)
 
     now_str = datetime.now(timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
 
@@ -228,7 +257,7 @@ def build_page():
     .toolbar button:hover {{ background: #f3f4f6; }}
     .count {{ font-size: 0.85rem; color: #4b5563; margin-left: auto; }}
     .section-title {{ margin-top: 1.6rem; margin-bottom: 0.4rem; color: #111827; font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; border-left: 4px solid #2563eb; padding-left: 0.6rem; }}
-    .group-label {{ font-weight: 600; color: #374151; }}
+    .node-label {{ font-weight: 600; color: #4b5563; font-style: italic; }}
     ul {{ list-style-type: none; padding-left: 1.4rem; border-left: 1px solid #d1d5db; margin: 0.25rem 0; }}
     ul.root {{ border-left: none; padding-left: 0.2rem; }}
     li {{ margin: 0.35rem 0; }}
@@ -272,16 +301,14 @@ def build_page():
 
       function applyFilters() {{
         const term = qInput.value.trim().toLowerCase();
-        const minDate = dateInput.value; // formato YYYY-MM-DD
+        const minDate = dateInput.value;
 
-        // Reset visibilità
         allLis.forEach(li => li.classList.remove('hidden'));
 
-        // Determina quali <li> corrispondono direttamente ai filtri
         const matchedLis = new Set();
         allLis.forEach(li => {{
-          const link = li.querySelector(':scope > a');
-          const text = (link ? link.textContent : li.textContent || '').toLowerCase();
+          const targetEl = li.querySelector(':scope > a, :scope > .node-label');
+          const text = (targetEl ? targetEl.textContent : li.textContent || '').toLowerCase();
           const liDate = li.getAttribute('data-date') || '';
 
           const matchesText = !term || text.includes(term);
@@ -292,7 +319,6 @@ def build_page():
           }}
         }});
 
-        // Mantieni visibili i genitori dei nodi che corrispondono
         const keepLis = new Set(matchedLis);
         matchedLis.forEach(li => {{
           let parent = li.parentElement ? li.parentElement.closest('li') : null;
@@ -308,7 +334,6 @@ def build_page():
           }}
         }});
 
-        // Nascondi le intestazioni di sezione (h2) che non hanno alcuna voce visibile sotto di sé
         const headings = Array.from(container.querySelectorAll('h2.section-title'));
         headings.forEach(h2 => {{
           let hasVisible = false;
@@ -316,7 +341,7 @@ def build_page():
           while (sib && !sib.matches('h2.section-title')) {{
             if (sib.matches('ul')) {{
               const visibleItems = Array.from(sib.querySelectorAll('li')).filter(
-                item => !item.classList.contains('hidden') && item.querySelector(':scope > a')
+                item => !item.classList.contains('hidden') && item.querySelector(':scope > a, :scope > .node-label')
               );
               if (visibleItems.length > 0) {{
                 hasVisible = true;
@@ -328,7 +353,6 @@ def build_page():
           h2.classList.toggle('hidden', !hasVisible);
         }});
 
-        // Conteggio pagine visibili con link
         const visibleLinks = Array.from(container.querySelectorAll('li:not(.hidden) > a')).length;
         const isFiltered = Boolean(term || minDate);
         countEl.textContent = isFiltered
