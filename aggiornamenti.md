@@ -1,13 +1,14 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **08/12/2026 21:26 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **09/12/2026 04:02 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
 | :--- | :--- | :--- |
+| 08/12/2026 | [Link utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili) | riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA |
+| 08/12/2026 | [AI→PA](https://transizionedigitale.gitbook.io/ai-pa) | Intelligenza artificiale nella Pubblica Amministrazione |
 | 08/12/2026 | [info - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/info) | info |
-| 07/12/2026 | [AI→PA](https://transizionedigitale.gitbook.io/ai-pa) | Intelligenza artificiale nella Pubblica Amministrazione |
 | 06/12/2026 | [News rilevanti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti) | le news utili sull'AI |
 | 06/12/2026 | [5.12.2026 Vademecum sulla transizione alla crittografia quantum-safe - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe) | — |
 | 05/12/2026 | [Sviluppo/Procurement - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/sviluppo-procurement) | linee guida di AGID |
@@ -35,4 +36,3 @@ Elenco generato automaticamente dalla sitemap. Ultimo controllo: **08/12/2026 21
 | 19/11/2026 | [17. Le SKILL in un piccolo Ente - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/skill/skill/17.-le-skill-in-un-piccolo-ente) | Versione ridotta del Manuale SKILL IA per la PA - Data 26/10/2026 |
 | 15/11/2026 | [Normativa - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/normativa) | sull'uso dell'AI |
 | 14/11/2026 | [Allegato G. Riferimenti normativi e fonti da consultare - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-g.-riferimenti-normativi-e-fonti-da-consultare) | — |
-| 14/11/2026 | [Policy AI da LLGG AGID 2026 - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026) | Dalle linee guida AGID su adozione IA nella PA una policy operativa per la PA locale |
