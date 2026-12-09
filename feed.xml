@@ -7,13 +7,7 @@
     <docs>http://www.rssboard.org/rss-specification</docs>
     <generator>python-feedgen</generator>
     <language>it</language>
-    <lastBuildDate>Wed, 09 Dec 2026 04:02:03 +0000</lastBuildDate>
-    <item>
-      <title>Allegato G. Riferimenti normativi e fonti da consultare | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-g.-riferimenti-normativi-e-fonti-da-consultare</link>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/skill/skill/allegato-g.-riferimenti-normativi-e-fonti-da-consultare</guid>
-      <pubDate>Sat, 14 Nov 2026 15:22:42 +0000</pubDate>
-    </item>
+    <lastBuildDate>Wed, 09 Dec 2026 18:42:48 +0000</lastBuildDate>
     <item>
       <title>Normativa | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/policy-ai/normativa</link>
@@ -76,25 +70,11 @@
       <pubDate>Fri, 27 Nov 2026 11:47:00 +0000</pubDate>
     </item>
     <item>
-      <title>ANAC e AI negli appalti | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti</link>
-      <description>un punto di riferimento per le indicazioni previste da ANAC</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti</guid>
-      <pubDate>Sat, 28 Nov 2026 10:32:06 +0000</pubDate>
-    </item>
-    <item>
       <title>Censimento fabbisogni AI | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/fabbisogni-ai/censimento-fabbisogni-ai</link>
       <description>censire il fabbisogno di IA negli uffici secondo gli specifici casi d'uso (procedimenti amministrativi e servizi all'utenza)</description>
       <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/fabbisogni-ai/censimento-fabbisogni-ai</guid>
       <pubDate>Sat, 28 Nov 2026 18:41:17 +0000</pubDate>
-    </item>
-    <item>
-      <title>Autovalutazione maturità AI | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/autovalutazione-maturita-ai</link>
-      <description>un metodo per l'autovalutazione del livello di maturità, conformità e presidio nell'adozione e uso dell'IA di un ente pubblico</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/autovalutazione-maturita-ai</guid>
-      <pubDate>Mon, 30 Nov 2026 14:59:05 +0000</pubDate>
     </item>
     <item>
       <title>Registro sistemi AI | AI→PA</title>
@@ -118,13 +98,6 @@
       <pubDate>Thu, 03 Dec 2026 08:01:00 +0000</pubDate>
     </item>
     <item>
-      <title>18. Pratica - skill su Gemini Pro con Notebook | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/skill/skill/18.-pratica-skill-su-gemini-pro-con-notebook</link>
-      <description>una cosa pratica da usare subito</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/skill/skill/18.-pratica-skill-su-gemini-pro-con-notebook</guid>
-      <pubDate>Thu, 03 Dec 2026 13:38:03 +0000</pubDate>
-    </item>
-    <item>
       <title>10. La backdoor attende il suo turno | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/10.-la-backdoor-attende-il-suo-turno</link>
       <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/cert-agid-ai/studi-cert-agid/10.-la-backdoor-attende-il-suo-turno</guid>
@@ -145,13 +118,6 @@
       <pubDate>Sat, 05 Dec 2026 08:19:00 +0000</pubDate>
     </item>
     <item>
-      <title>Orchestratore AI | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai</link>
-      <description>come usare i sistemi di intelligenza artificiale nella PA garantendo sicurezza, tracciabilità e scalabilità</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai</guid>
-      <pubDate>Sat, 05 Dec 2026 08:41:22 +0000</pubDate>
-    </item>
-    <item>
       <title>PE. Prompt utili | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-prompt-utili</link>
       <description>utili e interessanti nella quotidianità</description>
@@ -166,45 +132,10 @@
       <pubDate>Sat, 05 Dec 2026 15:45:29 +0000</pubDate>
     </item>
     <item>
-      <title>Elementi AI | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/elementi-ai</link>
-      <description>L'AI è come una composizione di mattoncini Lego</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/elementi-ai</guid>
-      <pubDate>Sat, 05 Dec 2026 15:57:39 +0000</pubDate>
-    </item>
-    <item>
-      <title>Sviluppo/Procurement | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/sviluppo-procurement</link>
-      <description>linee guida di AGID</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/sviluppo-procurement</guid>
-      <pubDate>Sat, 05 Dec 2026 16:00:07 +0000</pubDate>
-    </item>
-    <item>
       <title>5.12.2026 Vademecum sulla transizione alla crittografia quantum-safe | AI→PA</title>
       <link>https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe</link>
       <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe</guid>
       <pubDate>Sun, 06 Dec 2026 21:51:33 +0000</pubDate>
-    </item>
-    <item>
-      <title>News rilevanti | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti</link>
-      <description>le news utili sull'AI</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti</guid>
-      <pubDate>Sun, 06 Dec 2026 21:52:34 +0000</pubDate>
-    </item>
-    <item>
-      <title>info | AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa/info</link>
-      <description>info</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/info</guid>
-      <pubDate>Tue, 08 Dec 2026 21:57:19 +0000</pubDate>
-    </item>
-    <item>
-      <title>AI→PA</title>
-      <link>https://transizionedigitale.gitbook.io/ai-pa</link>
-      <description>Intelligenza artificiale nella Pubblica Amministrazione</description>
-      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa</guid>
-      <pubDate>Tue, 08 Dec 2026 22:08:33 +0000</pubDate>
     </item>
     <item>
       <title>Link utili | AI→PA</title>
@@ -212,6 +143,76 @@
       <description>riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA</description>
       <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili</guid>
       <pubDate>Tue, 08 Dec 2026 22:20:51 +0000</pubDate>
+    </item>
+    <item>
+      <title>Autovalutazione maturità AI | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/autovalutazione-maturita-ai</link>
+      <description>un metodo per l'autovalutazione del livello di maturità, conformità e presidio nell'adozione e uso dell'IA di un ente pubblico</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/autovalutazione-maturita-ai</guid>
+      <pubDate>Wed, 09 Dec 2026 12:33:01 +0000</pubDate>
+    </item>
+    <item>
+      <title>18. Pratica - skill su Gemini Pro con Notebook | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/skill/skill/18.-pratica-skill-su-gemini-pro-con-notebook</link>
+      <description>una cosa pratica da usare subito</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/skill/skill/18.-pratica-skill-su-gemini-pro-con-notebook</guid>
+      <pubDate>Wed, 09 Dec 2026 12:35:14 +0000</pubDate>
+    </item>
+    <item>
+      <title>Orchestratore AI | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai</link>
+      <description>come usare i sistemi di intelligenza artificiale nella PA garantendo sicurezza, tracciabilità e scalabilità</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai</guid>
+      <pubDate>Wed, 09 Dec 2026 12:36:23 +0000</pubDate>
+    </item>
+    <item>
+      <title>AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa</link>
+      <description>Intelligenza artificiale nella Pubblica Amministrazione</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa</guid>
+      <pubDate>Wed, 09 Dec 2026 14:34:33 +0000</pubDate>
+    </item>
+    <item>
+      <title>info-HUB | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/info-hub</link>
+      <description>info HUB</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/info-hub</guid>
+      <pubDate>Wed, 09 Dec 2026 14:43:24 +0000</pubDate>
+    </item>
+    <item>
+      <title>Sviluppo e Procurement | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/sviluppo-e-procurement</link>
+      <description>linee guida di AGID</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/sviluppo-e-procurement</guid>
+      <pubDate>Wed, 09 Dec 2026 15:03:51 +0000</pubDate>
+    </item>
+    <item>
+      <title>News rilevanti | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti</link>
+      <description>le news utili sull'AI</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti</guid>
+      <pubDate>Wed, 09 Dec 2026 16:33:20 +0000</pubDate>
+    </item>
+    <item>
+      <title>Elementi AI | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/elementi-ai</link>
+      <description>L'AI è come una composizione di mattoncini Lego</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/elementi-ai</guid>
+      <pubDate>Wed, 09 Dec 2026 16:39:54 +0000</pubDate>
+    </item>
+    <item>
+      <title>ANAC e AI negli appalti | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti</link>
+      <description>un punto di riferimento per le indicazioni previste da ANAC</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti</guid>
+      <pubDate>Wed, 09 Dec 2026 16:42:08 +0000</pubDate>
+    </item>
+    <item>
+      <title>Policy AI da LLGG AGID 2026 | AI→PA</title>
+      <link>https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026</link>
+      <description>Dalle linee guida AGID su adozione IA nella PA una policy operativa per la PA locale</description>
+      <guid isPermaLink="false">https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026</guid>
+      <pubDate>Wed, 09 Dec 2026 16:42:49 +0000</pubDate>
     </item>
   </channel>
 </rss>
