@@ -1,11 +1,12 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **11/12/2026 02:23 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **11/12/2026 19:05 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
 | :--- | :--- | :--- |
+| 11/12/2026 | [Link utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili) | riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA |
 | 09/12/2026 | [Policy AI da LLGG AGID 2026 - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026) | Dalle linee guida AGID su adozione IA nella PA una policy operativa per la PA locale |
 | 09/12/2026 | [ANAC e AI negli appalti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti) | un punto di riferimento per le indicazioni previste da ANAC |
 | 09/12/2026 | [Elementi AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/elementi-ai) | L'AI è come una composizione di mattoncini Lego |
@@ -16,7 +17,6 @@ Elenco generato automaticamente dalla sitemap. Ultimo controllo: **11/12/2026 02
 | 09/12/2026 | [Orchestratore AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/sviluppo-ai/orchestratore-ai) | come usare i sistemi di intelligenza artificiale nella PA garantendo sicurezza, tracciabilità e scalabilità |
 | 09/12/2026 | [18. Pratica - skill su Gemini Pro con Notebook - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/skill/skill/18.-pratica-skill-su-gemini-pro-con-notebook) | una cosa pratica da usare subito |
 | 09/12/2026 | [Autovalutazione maturità AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/autovalutazione-ai/autovalutazione-maturita-ai) | un metodo per l'autovalutazione del livello di maturità, conformità e presidio nell'adozione e uso dell'IA di un ente pubblico |
-| 08/12/2026 | [Link utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili) | riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA |
 | 06/12/2026 | [5.12.2026 Vademecum sulla transizione alla crittografia quantum-safe - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/5.12.2026-vademecum-sulla-transizione-alla-crittografia-quantum-safe) | — |
 | 05/12/2026 | [Prompt engineering - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering) | 17 capitoli e 2 appendici |
 | 05/12/2026 | [PE. Prompt utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-prompt-utili) | utili e interessanti nella quotidianità |
