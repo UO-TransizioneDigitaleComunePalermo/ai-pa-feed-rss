@@ -1,15 +1,15 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **14/12/2026 07:26 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **15/12/2026 04:35 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
 | :--- | :--- | :--- |
+| 14/12/2026 | [Elementi AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/elementi-ai) | L'AI è come una composizione di mattoncini Lego |
 | 11/12/2026 | [Link utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili) | riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA |
 | 09/12/2026 | [Policy AI da LLGG AGID 2026 - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026) | Dalle linee guida AGID su adozione IA nella PA una policy operativa per la PA locale |
 | 09/12/2026 | [ANAC e AI negli appalti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti) | un punto di riferimento per le indicazioni previste da ANAC |
-| 09/12/2026 | [Elementi AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/elementi-ai) | L'AI è come una composizione di mattoncini Lego |
 | 09/12/2026 | [News rilevanti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti) | le news utili sull'AI |
 | 09/12/2026 | [Sviluppo e Procurement - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/sviluppo-e-procurement) | linee guida di AGID |
 | 09/12/2026 | [info-HUB - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/info-hub) | info HUB |
