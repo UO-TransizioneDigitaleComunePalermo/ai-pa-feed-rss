@@ -1,16 +1,17 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **15/12/2026 04:35 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **16/12/2026 00:56 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
 | :--- | :--- | :--- |
+| 15/12/2026 | [13.12.2026 Consultazione pubblica UE → modello valutazione d'impatto sui diritti fondamentali (FRIA) - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/13.12.2026-consultazione-pubblica-ue-modello-valutazione-dimpatto-sui-diritti-fondamentali-fria) | — |
+| 15/12/2026 | [News rilevanti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti) | le news utili sull'AI |
 | 14/12/2026 | [Elementi AI - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/elementi-ai) | L'AI è come una composizione di mattoncini Lego |
 | 11/12/2026 | [Link utili - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/link-utili) | riferimenti a siti di PA e communities che trattano l'uso dell'AI nella PA |
 | 09/12/2026 | [Policy AI da LLGG AGID 2026 - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/policy-ai-da-llgg-agid-2026) | Dalle linee guida AGID su adozione IA nella PA una policy operativa per la PA locale |
 | 09/12/2026 | [ANAC e AI negli appalti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/anac-e-ai-negli-appalti) | un punto di riferimento per le indicazioni previste da ANAC |
-| 09/12/2026 | [News rilevanti - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti) | le news utili sull'AI |
 | 09/12/2026 | [Sviluppo e Procurement - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/sviluppo-e-procurement) | linee guida di AGID |
 | 09/12/2026 | [info-HUB - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/info-hub) | info HUB |
 | 09/12/2026 | [AI→PA](https://transizionedigitale.gitbook.io/ai-pa) | Intelligenza artificiale nella Pubblica Amministrazione |
@@ -35,4 +36,3 @@ Elenco generato automaticamente dalla sitemap. Ultimo controllo: **15/12/2026 04
 | 22/11/2026 | [9.11.2026 Linee guida adozione IA nella PA in un video - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/linkografia-e-news/news-rilevanti/9.11.2026-linee-guida-adozione-ia-nella-pa-in-un-video) | — |
 | 19/11/2026 | [PE. Dall'intuizione all'ingegneria - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/pe/prompt-engineering/pe.-dallintuizione-allingegneria) | — |
 | 19/11/2026 | [17. Le SKILL in un piccolo Ente - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/skill/skill/17.-le-skill-in-un-piccolo-ente) | Versione ridotta del Manuale SKILL IA per la PA - Data 26/10/2026 |
-| 15/11/2026 | [Normativa - AI→PA](https://transizionedigitale.gitbook.io/ai-pa/policy-ai/normativa) | sull'uso dell'AI |
