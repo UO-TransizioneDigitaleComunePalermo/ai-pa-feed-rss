@@ -1,7 +1,7 @@
 # Ultimi aggiornamenti
 
 {% hint style="info" %}
-Elenco generato automaticamente dalla sitemap. Ultimo controllo: **24/12/2026 22:32 UTC**.
+Elenco generato automaticamente dalla sitemap. Ultimo controllo: **25/12/2026 02:55 UTC**.
 {% endhint %}
 
 | Data | Pagina | Descrizione |
